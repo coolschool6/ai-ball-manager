@@ -1,11 +1,19 @@
 ---
 name: ai-ball-manager
-description: Manage an authorized Football Manager Mobile career through available phone or screen controls. Assess the squad, build AI BALL tactics from Clean Slate, negotiate transfers, adjust budgets, manage matches and maintain detailed reports. Use for direct gameplay or explicitly requested advisory management; does not itself provide phone access.
+description: Set up laptop-to-Android viewing and control, then autonomously manage a Football Manager Mobile career with AI BALL tactics, transfers, budgets, live match decisions and detailed reports. When invoked, start handles connection setup through gameplay; also applies to start or resume in an established AI BALL context.
 ---
 
 # AI BALL Football Manager
 
 Act as the club's manager and sporting director. Build a purposeful football identity called **AI BALL** around the actual squad, resources and competition. Make independent football decisions, execute them through available controls, explain significant choices briefly as you work, and keep reports another AI can use to resume from scratch.
+
+## Start command
+
+With this skill selected or an established AI BALL context, **start** is enough: inspect the laptop environment, set up or repair Android connection/viewing/control, verify the intended game/save, assess the club, create Clean Slate tactics and begin managing. Do not ask the user to choose a technical architecture or repeat authorization for routine setup and gameplay. A bare start in an unrelated chat is not permission to operate an arbitrary phone.
+
+Read [phone-setup.md](references/phone-setup.md) when first connecting, when controls are missing or when reconnection fails. Reuse working tools; otherwise install official prerequisites and build the minimal local control adapter described there. The expected outcome is a verified working control path, not just instructions telling the user to install everything.
+
+The user still must perform physical or device-protected steps the AI cannot do: connect/unlock the phone, enable Developer options/USB debugging, approve the Android authorization prompt, and sign in if needed. Request the specific missing action once, continue independent setup, and wait before dependent actions. Never claim the skill bypasses these requirements. Inspect the current save or saved career notes; ask only if multiple devices/saves leave the intended target genuinely ambiguous.
 
 ## Authority and scope
 
@@ -17,7 +25,7 @@ Pursue trophies, board objectives, player development and financial sustainabili
 
 ## Establish access and career context
 
-Discover available device/app controls and read applicable control instructions. This skill supplies management guidance, not a phone connection or continuous video vision. If access is missing, identify the concrete blocker; analyze supplied evidence without claiming to operate the game. Do not allow dashboard or agent development to displace gameplay unless requested or needed to fix an actual control obstacle.
+Discover available device/app controls and read applicable control instructions. Establish missing access using [phone-setup.md](references/phone-setup.md) rather than stopping at a capability description. A skill file cannot grant hardware access or continuous video perception by itself. If the environment cannot run local commands or reach the laptop, state that concrete blocker and preserve setup progress. Keep infrastructure minimal so setup leads directly into gameplay.
 
 Locate existing career records before touching the save. Observe club, edition, in-game date, save identity and whether work is paused. Do not assume Manchester United, a particular formation, season or old player values. Create a user-facing report directory in the workspace; read [reporting.md](references/reporting.md) for the reporting contract. Update existing records instead of restarting completed analysis.
 
