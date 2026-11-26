@@ -10,6 +10,10 @@ Record active/paused/blocked status, user mandate/restrictions, club/edition/sav
 
 Append in-game date, decision, evidence/reason, intended benefit, material risk, action status and verified outcome. Include failed/reversed changes. Group routine navigation; every tap need not have its own paragraph. Link detailed reports/evidence.
 
+## CONNECTION_STATE.md
+
+Record host OS, tool paths/versions, source URLs, launch/capture/input/stop commands, selected device/transport locally, successful real-device checks, blockers and known limitations. Include enough for a fresh AI to reuse the working connection instead of rebuilding it. Keep device identifiers, phone screenshots, pairing codes and other private runtime data out of public skill repositories; never record authentication secrets.
+
 ## AI_BALL_SQUAD_ASSESSMENT.md
 
 Include expectations/finances, every inspected player's attributes, availability, positions, contract/wage, strengths/weaknesses and proposed role/hierarchy. Finish with positional depth, ranked gaps, internal solutions, sell/loan candidates and recruitment priorities. Unknown values stay unknown.
