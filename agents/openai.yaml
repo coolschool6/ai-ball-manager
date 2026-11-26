@@ -1,4 +1,4 @@
 interface:
   display_name: "AI BALL Football Manager"
-  short_description: "Manage a football career with tactics and match reports"
-  default_prompt: "Use $ai-ball-manager to manage my Football Manager Mobile career autonomously, build tactics from Clean Slate, make transfers and match changes, and report your decisions."
+  short_description: "Connect an Android phone and manage an AI BALL career"
+  default_prompt: "Use $ai-ball-manager. Start: set up my laptop-to-Android connection and game controls, then manage my Football Manager Mobile career autonomously with Clean Slate tactics, transfers, match decisions and detailed reports."
