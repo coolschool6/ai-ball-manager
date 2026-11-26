@@ -33,6 +33,21 @@ Select the skill and say **start**, or invoke it explicitly:
 
 The AI inspects the laptop, installs missing official prerequisites, connects the phone, establishes and verifies control, then continues into club assessment, Clean Slate tactics, transfers and matches. It reuses an existing career when clear and only asks for information or physical steps it cannot obtain or perform itself. The skill does not assume a particular club, squad or formation. A bare start in an unrelated chat does not automatically load this skill.
 
+It works with **any team and a fresh or existing save**. It identifies the selected career and uses a unique memory namespace for that save. It never automatically loads an old club's player data, tactics or finances. If you are creating a career, choose your club in the game or tell the AI which one to use.
+
+## Included manager tools
+
+The `scripts/` folder contains a Python CLI and tested supporting modules for:
+
+- Guarded match inputs that tolerate a changing clock outside the target and anchor regions.
+- Persistent pause and action receipts that require readback before another input.
+- SQLite career memory with dated evidence and stale-data flags.
+- Halftime/60/70/80-minute and urgent-event review prompts, fatigue checks and main/chase/protect plans.
+- Total contract costs, negotiating ceilings, role-attribute comparisons and tactic performance trends.
+- Report generation after matches and stages rather than a long write-up after every tap.
+
+See [runtime instructions](references/runtime.md) for installation and commands. The managing AI supplies observations and decisions. The tools do not continuously understand video or run an unattended football manager. New match controls require calibration and real-device verification; simulation tests alone do not prove gameplay reliability.
+
 ## Use with another AI
 
 Supply [SKILL.md](SKILL.md), [references/phone-setup.md](references/phone-setup.md) and [references/reporting.md](references/reporting.md), then say start. The AI still needs tools that can execute locally and access the phone. Instruction-file support depends on the AI application.
@@ -42,4 +57,5 @@ Supply [SKILL.md](SKILL.md), [references/phone-setup.md](references/phone-setup.
 - [SKILL.md](SKILL.md): management instructions and execution workflow.
 - [references/phone-setup.md](references/phone-setup.md): laptop-to-phone setup, control adapter requirements, verification and recovery.
 - [references/reporting.md](references/reporting.md): career state, decisions and report requirements.
+- [references/runtime.md](references/runtime.md): bundled CLI, memory, reviews, calculations, reports and staged capability verification.
 - [agents/openai.yaml](agents/openai.yaml): Codex skill display metadata and starter prompt.

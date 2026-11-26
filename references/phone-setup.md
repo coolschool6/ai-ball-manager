@@ -42,7 +42,7 @@ Keep the adapter small and callable by the current AI. Save reproducible launch/
 
 ## 4. Verify before gameplay
 
-Observe a genuine current game screenshot. Verify game title/edition, orientation and the selected save. A previously confirmed active career is the default; preserve unrelated saves. If no career exists, use a user-specified club or obtain the minimum club/save choice before creating one. Do not overwrite existing saves to avoid that choice.
+Observe a genuine current game screenshot. Verify game title/edition, orientation, selected club and save. Start with the user's currently selected/intended career, regardless of team. Do not automatically reopen the last managed save or import old club records. Reuse memory only after matching the save identity and the user's intended career. If no career exists, use a user-specified club or obtain the minimum club/save choice before creating one. Preserve unrelated saves and never overwrite one to avoid a choice.
 
 Prove the control path with a reversible navigation action, such as opening tactics and returning. Capture/read the result and verify the expected transition. For new adapter code, check bounds, stop/disconnect handling and binary capture without sending arbitrary test inputs. A no-op/mock test alone is not real-device verification.
 

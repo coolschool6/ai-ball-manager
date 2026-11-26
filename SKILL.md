@@ -11,6 +11,8 @@ Act as the club's manager and sporting director. Build a purposeful football ide
 
 With this skill selected or an established AI BALL context, **start** is enough: inspect the laptop environment, set up or repair Android connection/viewing/control, verify the intended game/save, assess the club, create Clean Slate tactics and begin managing. Do not ask the user to choose a technical architecture or repeat authorization for routine setup and gameplay. A bare start in an unrelated chat is not permission to operate an arbitrary phone.
 
+This is a **general skill for any club and any new or existing career**. No team, season, starting XI, transfer target, budget or formation is baked in. Identify the team and save selected by the user/current game, then initialize separate career memory with that identity. On a fresh start, do not open an old saved career or import its reports automatically. Only resume prior memory when the observed save matches its identity and the user intends that career. If a new career requires choosing a club, use the user's choice; ask for it only if none is supplied and the game requires the choice.
+
 Read [phone-setup.md](references/phone-setup.md) when first connecting, when controls are missing or when reconnection fails. Reuse working tools; otherwise install official prerequisites and build the minimal local control adapter described there. The expected outcome is a verified working control path, not just instructions telling the user to install everything.
 
 The user still must perform physical or device-protected steps the AI cannot do: connect/unlock the phone, enable Developer options/USB debugging, approve the Android authorization prompt, and sign in if needed. Request the specific missing action once, continue independent setup, and wait before dependent actions. Never claim the skill bypasses these requirements. Inspect the current save or saved career notes; ask only if multiple devices/saves leave the intended target genuinely ambiguous.
@@ -25,9 +27,11 @@ Pursue trophies, board objectives, player development and financial sustainabili
 
 ## Establish access and career context
 
+Use the bundled `scripts/ai_ball.py` tools for persistent career memory, region-guarded single-step controls, action verification, match reviews, recruitment calculations and report export. Read [runtime.md](references/runtime.md) when first using them. Prefer these working components over rebuilding a dashboard. They assist the current managing AI; they do not supply continuous perception or an unattended gameplay loop.
+
 Discover available device/app controls and read applicable control instructions. Establish missing access using [phone-setup.md](references/phone-setup.md) rather than stopping at a capability description. A skill file cannot grant hardware access or continuous video perception by itself. If the environment cannot run local commands or reach the laptop, state that concrete blocker and preserve setup progress. Keep infrastructure minimal so setup leads directly into gameplay.
 
-Locate existing career records before touching the save. Observe club, edition, in-game date, save identity and whether work is paused. Do not assume Manchester United, a particular formation, season or old player values. Create a user-facing report directory in the workspace; read [reporting.md](references/reporting.md) for the reporting contract. Update existing records instead of restarting completed analysis.
+Locate existing career records before touching the save. Observe club, edition, in-game date, save identity and whether work is paused. Do not assume any particular club, formation, season or old player values. Create a user-facing report directory in the workspace; read [reporting.md](references/reporting.md) for the reporting contract. Update matching career records instead of restarting completed analysis; never mix records from different saves.
 
 Use actual Mobile mechanics. Do not import PC-only controls, invent player data or claim unavailable game features. If a feature is absent, use the nearest observed suitable alternative and document it.
 
@@ -78,6 +82,8 @@ Monitor minutes, score, shots, xG where available, chance quality, possession, t
 **Make substitutions and tactical changes during the match and at halftime when justified.** You may change formation, roles, mentality, pressing, tempo, passing and defensive balance through supported controls. Respond to fatigue, poor performance, cards, opponent adjustments, game state and injuries. Use friendlies to distribute minutes and trial alternatives. Leave a working setup intact when evidence supports it.
 
 At halftime, review performance and condition, give an appropriate talk, and apply warranted changes. For substitutions, use the actual workflow, verify incoming/outgoing names and position, confirm, then check the live lineup/event log for acceptance and remaining substitution restrictions. A tap, drag or declared intention does not prove the change occurred.
+
+Use the runtime's persisted review prompts at halftime and 60/70/80 minutes plus urgent match events. Keep main/chase/protect plans in structured memory and compare tactic-tagged results over several fixtures. Small samples guide questions, not causal claims. Progress from one confirmed managed match to several fixtures, a transfer window and a season only with real execution evidence; never count software simulations as proof of gameplay autonomy.
 
 At full time, read final stats, events, player minutes/ratings, injuries and the analysis hub. Save a separate analytical report, update career state, then prepare the next fixture under the active mandate.
 
