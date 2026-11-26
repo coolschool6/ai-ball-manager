@@ -11,7 +11,8 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 
-KINDS = {'player', 'tactic', 'finance', 'deal', 'fixture', 'match', 'plan'}
+KINDS = {'player', 'tactic', 'finance', 'deal', 'fixture', 'match', 'plan',
+         'deadline', 'promise', 'scout', 'workflow', 'source'}
 
 
 def now():
@@ -94,6 +95,17 @@ class Career:
         if state.get('save_id') and (state['save_id'] != save_id or state.get('club') != club):
             raise ValueError('Career ID already belongs to another club/save; choose a new isolated ID')
         self.set_state('paused', club=club, save_id=save_id, game_date=game_date, edition=edition)
+
+    def checkpoint(self, observed):
+        state = self.state()
+        if not state.get('save_id') or observed.get('save_id') != state['save_id'] or observed.get('club') != state.get('club'):
+            raise ValueError('Checkpoint must match the initialized club/save')
+        if not observed.get('evidence') or not observed.get('screen'):
+            raise ValueError('Checkpoint needs current screen and observation evidence')
+        iso_day(observed['game_date'])
+        allowed = {'game_date', 'screen', 'evidence', 'next_action', 'objectives', 'club', 'save_id'}
+        self.set_state(state['status'], **{k: v for k, v in observed.items() if k in allowed})
+        return self.state()
 
     def record(self, kind, key, game_date, evidence, body):
         if kind not in KINDS or not key or not isinstance(body, dict) or not evidence.strip():
@@ -277,6 +289,25 @@ class Career:
             write_atomic(directory / f'MATCH_{slug(row["key"])}.md', match_report(row))
         write_atomic(directory / 'PERFORMANCE_TRENDS.md', '# AI BALL performance trends\n\n' +
                      json_block(trends([r['body'] for r in matches])))
+        from club_ops import club_alerts, set_piece_review
+        alerts = club_alerts(rows, current['game_date']) if current.get('game_date') else []
+        write_atomic(directory / 'ALERTS.md', '# AI BALL contracts, eligibility and deadlines\n\n' + json_block(alerts))
+        write_atomic(directory / 'SET_PIECES.md', '# AI BALL set-piece evidence\n\n' +
+                     json_block(set_piece_review([r['body'] for r in matches])))
+        dashboard = '# AI BALL season overview\n\n'
+        dashboard += f'Club: {current.get("club", "Unknown")} · Date: {current.get("game_date", "Unknown")} · Status: {current["status"]}\n\n'
+        dashboard += f'Player records: {sum(r["kind"] == "player" for r in rows)} · Completed matches: {sum(r["body"].get("status") == "completed" for r in matches)} · Alerts: {len(alerts)}\n\n'
+        dashboard += '## Board/season objectives\n\n' + json_block(current.get('objectives', 'Not yet observed'))
+        dashboard += '\n\n## Recorded results\n\n' + json_block(
+            [{'date': r['game_date'], 'opponent': r['body'].get('opponent'),
+              'goals_for': r['body'].get('goals_for'), 'goals_against': r['body'].get('goals_against')}
+             for r in matches if r['body'].get('status') == 'completed']) + '\n\n'
+        dashboard += '## Next fixtures\n\n' + json_block([r['body'] for r in rows if r['kind'] == 'fixture'
+            and (not r['body'].get('date') or not current.get('game_date') or r['body']['date'] >= current['game_date'])])
+        dashboard += '\n\n## Financial evidence (check observation dates)\n\n' + json_block(
+            [{'observed': r['game_date'], 'data': r['body']} for r in rows if r['kind'] == 'finance'])
+        dashboard += '\n\n[Alerts](ALERTS.md) · [Match plans](MATCH_PLANS.md) · [Trends](PERFORMANCE_TRENDS.md) · [Set pieces](SET_PIECES.md) · [Actions](ACTION_LOG.md)\n'
+        write_atomic(directory / 'SEASON_OVERVIEW.md', dashboard)
 
 
 def slug(value):

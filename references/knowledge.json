@@ -1,0 +1,104 @@
+{
+  "checked_at": "2026-11-26",
+  "sources": [
+    {
+      "id": "si-mobile-tactics-2027",
+      "title": "Sports Interactive: FM27 Mobile tactics manual",
+      "url": "https://community.sports-interactive.com/sigames-manual/football-manager-mobile-2027/tactics-r5273/",
+      "authority": "official game manual",
+      "editions": ["FM27 Mobile"],
+      "topics": ["formation", "roles", "Clean Slate", "team instructions", "tactics"],
+      "notes": [
+        "Choose formations around the squad and use role descriptions/key-attribute highlighting to assess suitability.",
+        "Position icons can be selected and placed; the manual also describes dragging. Verify the installed interface rather than assuming a gesture succeeded.",
+        "Team instructions can change during matches. Compare mentality, width, tempo, freedom, line, closing down, tackling, offside and time management.",
+        "Control combines possession with defensive caution; it does not mean maximum attacking risk. Overload is an emergency option. These are documented meanings, not guarantees of results."
+      ],
+      "refresh_when": "Different edition, patch, missing control or ambiguous role wording"
+    },
+    {
+      "id": "si-mobile-matchday-2027",
+      "title": "Sports Interactive: FM27 Mobile matchday manual",
+      "url": "https://community.sports-interactive.com/sigames-manual/football-manager-mobile-2027/matchday-r5287/",
+      "authority": "official game manual",
+      "editions": ["FM27 Mobile"],
+      "topics": ["substitutions", "pause", "halftime", "match controls", "xG", "action zones"],
+      "notes": [
+        "Inspect pre/post-match hubs, ratings, match stats, action/attacking zones and home/away player statistics.",
+        "The manual describes opening match tactics via the team tactics control and waiting for the next stoppage. This is a useful alternative to repeatedly attempting a pause tap.",
+        "Configure highlights and dead-time speed to leave enough time to manage. Team-talk settings can affect whether the game stops for halftime decisions.",
+        "Use actual events and player minutes to confirm substitutions; a pending selection is not proof that a change was applied."
+      ],
+      "refresh_when": "Controls differ, team talk is skipped or match version changes"
+    },
+    {
+      "id": "si-mobile-features-2027",
+      "title": "Sports Interactive: More Influence at Your Fingertips",
+      "url": "https://www.footballmanager.com/fm27/features/fm27-mobile-more-influence-your-fingertips",
+      "authority": "official Mobile feature documentation",
+      "editions": ["FM27 Mobile"],
+      "topics": ["physio", "injury risk", "dynamics", "morale", "traits", "preferred moves", "supporters", "staff advice"],
+      "notes": [
+        "Investigate the Physio Report for match readiness, risk and recommendations based on fitness, fatigue, injury history and match load.",
+        "Dynamics and player profiles provide context for conflicts and morale; inspect personalities and reactions before deciding how to respond.",
+        "Preferred-move/trait training and scouting filters are described for this edition; staff capabilities affect available training.",
+        "The Supporters tab breaks confidence into team performance, transfers, long-term stability and the manager. Verify these panels in the installed build before relying on them."
+      ],
+      "refresh_when": "New edition or feature missing in current build"
+    },
+    {
+      "id": "fifa-defensive-transitions",
+      "title": "FIFA Training Centre: Recovering shape in defensive transitions",
+      "url": "https://www.fifatrainingcentre.com/en/practice/elite-sessions/transition-to-defending/defensive-transitions.php",
+      "authority": "official coaching material; real football principles",
+      "editions": ["all"],
+      "topics": ["transition", "counterpress", "recovery", "rest defence"],
+      "notes": [
+        "After losing possession, a team can try to regain immediately or recover its defensive organization. Choose based on nearby cover and the squad's abilities.",
+        "Application to the game is a coaching hypothesis: use only available Mobile settings, then test against observed transitions and chances conceded."
+      ],
+      "refresh_when": "Need a deeper coaching explanation; never use as proof of game-engine behaviour"
+    },
+    {
+      "id": "android-adb",
+      "title": "Android Developers: Android Debug Bridge",
+      "url": "https://developer.android.com/tools/adb",
+      "authority": "official Android tools documentation",
+      "editions": ["all"],
+      "topics": ["USB", "wireless", "authorization", "devices", "capture", "shell"],
+      "notes": [
+        "USB debugging and the phone's authorization prompt are prerequisites for normal ADB control.",
+        "Use explicit serial selection, verify device state, and use authenticated Wireless debugging pairing where supported. Pairing and connection ports may differ.",
+        "Do not expose ADB publicly or claim a skill can bypass device authorization."
+      ],
+      "refresh_when": "Host OS, Android version, transport or device changes"
+    },
+    {
+      "id": "scrcpy-official",
+      "title": "Genymobile scrcpy: video, control and input modes",
+      "url": "https://github.com/Genymobile/scrcpy",
+      "authority": "official tool project",
+      "editions": ["all"],
+      "topics": ["mirror", "live view", "video", "mouse", "UHID", "clipboard"],
+      "notes": [
+        "Mirroring and input are distinct capabilities. A visible live stream is not continuous AI perception.",
+        "Use a read-only mirror while the guarded adapter controls inputs to avoid two controllers. Select one input mode at a time.",
+        "Consult doc/video.md and doc/control.md for current flags; keep phone clipboard synchronization disabled when unnecessary."
+      ],
+      "refresh_when": "Tool version, rendering/input mode or latency problem changes"
+    },
+    {
+      "id": "rapidocr-official",
+      "title": "RapidOCR: local OCR quickstart",
+      "url": "https://rapidai.github.io/RapidOCRDocs/main/quickstart/",
+      "authority": "official tool documentation",
+      "editions": ["all"],
+      "topics": ["OCR", "screen text", "coordinates", "confidence"],
+      "notes": [
+        "The Python result exposes text, confidence scores and quadrilateral boxes. The optional screen reader converts them into screenshot coordinates.",
+        "Run against local screenshots; visually verify ambiguous names, money, decimals and controls. OCR never dispatches input by itself."
+      ],
+      "refresh_when": "OCR API/model version or language changes"
+    }
+  ]
+}

@@ -85,4 +85,6 @@ The optional `local_model.py` adapter validates Ollama structured observations. 
 
 ## Checks and practical limits
 
+Additional tools are described in [screen-access.md](screen-access.md) and [club-intelligence.md](club-intelligence.md): doctor, OCR, label/stat recognition, Android hierarchy reading, knowledge search, rotation, alerts, scouting pipeline, substitution evidence consistency, set pieces, season overview and recovery. They are general to the observed club and save. Their planning/readback checks do not replace real game observation.
+
 Run `python -B -m unittest discover -s scripts -p "test_*.py"` in an isolated local environment. Tests use simulated ADB/screens and temporary databases; they do not send phone inputs. They cover changed clocks/targets/anchors, stop, bounds, disconnection, pending receipts, dates, financial limits, reports and model errors. Real pause, substitution workflow and control latency still need verification in the installed game after authorized gameplay resumes.

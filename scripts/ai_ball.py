@@ -59,6 +59,32 @@ def main(argv=None):
     capability.add_argument('--evidence', required=True)
     sub.add_parser('readiness')
     sub.add_parser('devices')
+    sub.add_parser('doctor')
+    knowledge = sub.add_parser('knowledge')
+    knowledge.add_argument('query')
+    knowledge.add_argument('--edition')
+    ocr = sub.add_parser('ocr')
+    ocr.add_argument('image')
+    ocr.add_argument('--output')
+    label = sub.add_parser('find-label')
+    label.add_argument('file')
+    label.add_argument('label')
+    label.add_argument('--confidence', type=float, default=0.9)
+    metric = sub.add_parser('read-stat')
+    metric.add_argument('file')
+    metric.add_argument('label')
+    compare = sub.add_parser('compare-frames')
+    compare.add_argument('first')
+    compare.add_argument('second')
+    layout = sub.add_parser('layout')
+    layout.add_argument('--serial', required=True)
+    for name in ('rotation', 'scout-pipeline', 'verify-substitution', 'recover', 'checkpoint'):
+        item = sub.add_parser(name)
+        item.add_argument('file')
+    alerts = sub.add_parser('alerts')
+    alerts.add_argument('--as-of', required=True)
+    sub.add_parser('set-pieces')
+    sub.add_parser('dashboard')
     for operation in ('capture', 'act'):
         command = sub.add_parser(operation)
         command.add_argument('--serial', required=True)
@@ -71,6 +97,30 @@ def main(argv=None):
     verify.add_argument('--evidence', required=True)
     args = parser.parse_args(argv)
     command = args.command
+    if command == 'knowledge':
+        from knowledge import search_knowledge
+        print(json.dumps(search_knowledge(args.query, args.edition), indent=2, ensure_ascii=False))
+        return
+    if command in {'doctor', 'ocr', 'find-label', 'read-stat', 'compare-frames', 'layout'}:
+        from screen_reader import doctor, ocr_image, find_label, stat_row, changed_screen, read_layout
+        if command == 'doctor':
+            result = doctor()
+        elif command == 'ocr':
+            result = ocr_image(args.image)
+            if args.output:
+                from career import write_atomic
+                write_atomic(Path(args.output), json.dumps(result, indent=2, ensure_ascii=False))
+        elif command == 'find-label':
+            result = find_label(read_json(args.file), args.label, args.confidence)
+        elif command == 'read-stat':
+            result = stat_row(read_json(args.file), args.label)
+        elif command == 'compare-frames':
+            result = changed_screen(args.first, args.second)
+        else:
+            from android import Android
+            result = read_layout(Android(os.getenv('FM27_ADB'), os.getenv('FM27_WIFI_DEVICE')), args.serial)
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        return
     if command == 'devices':
         from android import Android
         print(json.dumps({'devices': Android(os.getenv('FM27_ADB'), os.getenv('FM27_WIFI_DEVICE')).devices()}))
@@ -126,6 +176,40 @@ def main(argv=None):
         result = career.readiness()
     elif command == 'readiness':
         result = career.readiness()
+    elif command == 'alerts':
+        from club_ops import club_alerts
+        result = club_alerts(career.entities(as_of=args.as_of), args.as_of)
+    elif command == 'rotation':
+        from club_ops import rotation_schedule
+        result = rotation_schedule(**read_json(args.file))
+    elif command == 'scout-pipeline':
+        from club_ops import scout_pipeline
+        result = scout_pipeline(**read_json(args.file))
+    elif command == 'set-pieces':
+        from club_ops import set_piece_review
+        result = set_piece_review([r['body'] for r in career.entities('match')])
+    elif command == 'verify-substitution':
+        from club_ops import verify_substitution
+        data = read_json(args.file)
+        expected = data['expected']
+        state = career.state()
+        if (expected.get('save_id') != state.get('save_id') or
+                expected.get('game_date') != state.get('game_date')):
+            raise ValueError('Substitution readback must match the current career save/date checkpoint')
+        result = verify_substitution(**data)
+        key = str(data['expected'].get('incoming')) + '-for-' + str(data['expected'].get('outgoing'))
+        career.record('workflow', key, expected['game_date'], data['readback'].get('evidence') or 'Unconfirmed readback',
+                      {'expected': expected, 'readback': data['readback'], 'verified': result['verified']})
+    elif command == 'recover':
+        from club_ops import recovery_plan
+        result = recovery_plan(career.state(), career.pending(), read_json(args.file))
+    elif command == 'checkpoint':
+        result = career.checkpoint(read_json(args.file))
+    elif command == 'dashboard':
+        rows = career.entities()
+        result = {'state': career.state(), 'counts': {kind: sum(r['kind'] == kind for r in rows)
+                  for kind in sorted({r['kind'] for r in rows})}, 'readiness': career.readiness(),
+                  'pending_actions': career.pending(), 'trends': trends([r['body'] for r in rows if r['kind'] == 'match'])}
     elif command in {'capture', 'act'}:
         from android import Android
         from match_control import MatchControl

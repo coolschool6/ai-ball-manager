@@ -46,6 +46,10 @@ The `scripts/` folder contains a Python CLI and tested supporting modules for:
 - Total contract costs, negotiating ceilings, role-attribute comparisons and tactic performance trends.
 - Report generation after matches and stages rather than a long write-up after every tap.
 
+Additional tools now include optional local OCR and Android UI hierarchy reading, exact-label and table-stat candidates, a version-labelled official knowledge library, rotation planning, contract/registration/promise alerts, scouting pipeline checks, substitution readback consistency, set-piece analysis, restart checkpoints and a Markdown season overview.
+
+The knowledge library links official Sports Interactive Mobile guidance, FIFA coaching principles and Android/scrcpy/OCR documentation. It distinguishes documented features, coaching ideas and current-save facts; it never replaces the squad information in your game with public player databases. See [club intelligence](references/club-intelligence.md) and [screen access](references/screen-access.md).
+
 See [runtime instructions](references/runtime.md) for installation and commands. The managing AI supplies observations and decisions. The tools do not continuously understand video or run an unattended football manager. New match controls require calibration and real-device verification; simulation tests alone do not prove gameplay reliability.
 
 ## Use with another AI
@@ -58,4 +62,7 @@ Supply [SKILL.md](SKILL.md), [references/phone-setup.md](references/phone-setup.
 - [references/phone-setup.md](references/phone-setup.md): laptop-to-phone setup, control adapter requirements, verification and recovery.
 - [references/reporting.md](references/reporting.md): career state, decisions and report requirements.
 - [references/runtime.md](references/runtime.md): bundled CLI, memory, reviews, calculations, reports and staged capability verification.
+- [references/club-intelligence.md](references/club-intelligence.md): rotation, alerts, scouting, set pieces, recovery and football reasoning.
+- [references/screen-access.md](references/screen-access.md): optional OCR, hierarchy and mirroring guidance.
+- [references/knowledge.json](references/knowledge.json): searchable sources with edition and refresh guidance.
 - [agents/openai.yaml](agents/openai.yaml): Codex skill display metadata and starter prompt.

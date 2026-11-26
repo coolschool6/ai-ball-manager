@@ -29,6 +29,8 @@ Pursue trophies, board objectives, player development and financial sustainabili
 
 Use the bundled `scripts/ai_ball.py` tools for persistent career memory, region-guarded single-step controls, action verification, match reviews, recruitment calculations and report export. Read [runtime.md](references/runtime.md) when first using them. Prefer these working components over rebuilding a dashboard. They assist the current managing AI; they do not supply continuous perception or an unattended gameplay loop.
 
+For better screen reading or missing controls, read [screen-access.md](references/screen-access.md): optional local OCR, exact-label candidates, table-stat reading, hierarchy fallback and mirroring choices. Use `knowledge QUERY` to search the curated official reference registry, filtering by the installed edition. Knowledge is version-labelled guidance; observed save facts remain authoritative.
+
 Discover available device/app controls and read applicable control instructions. Establish missing access using [phone-setup.md](references/phone-setup.md) rather than stopping at a capability description. A skill file cannot grant hardware access or continuous video perception by itself. If the environment cannot run local commands or reach the laptop, state that concrete blocker and preserve setup progress. Keep infrastructure minimal so setup leads directly into gameplay.
 
 Locate existing career records before touching the save. Observe club, edition, in-game date, save identity and whether work is paused. Do not assume any particular club, formation, season or old player values. Create a user-facing report directory in the workspace; read [reporting.md](references/reporting.md) for the reporting contract. Update matching career records instead of restarting completed analysis; never mix records from different saves.
@@ -68,6 +70,8 @@ Use the financial **budget adjustment slider** when justified: move unused wages
 Track club agreement, personal terms, work permits, final confirmation, arrival and registration separately. Only report a completed deal after the game confirms it. Update financial commitments and depth; check eligibility before match selection.
 
 ## Other club responsibilities
+
+Read [club-intelligence.md](references/club-intelligence.md) for rotation planning, contract/registration alerts, scouting progression, set-piece tracking, a season overview and recovery checks. Use the bundled commands to maintain these records; do not merely mention these responsibilities in a report.
 
 Use supported training, match preparation, individual development, positional/role training and rest options where present. Balance improvement with workload, medical advice and fixture congestion. Manage contracts, squad status, morale, promises, youth progression, loans and recalls. Inspect staff, scouting and board requests when useful controls are available. Choose team talks and player/media responses based on context and actual reactions. Keep captaincy continuity unless a reason supports changing it.
 
