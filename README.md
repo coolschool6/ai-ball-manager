@@ -1,9 +1,11 @@
 # AI BALL Football Manager
 
-A reusable AI skill for managing a Football Manager Mobile career through authorized phone or screen controls.
+A reusable AI skill that sets up laptop-to-Android viewing and control, then manages a Football Manager Mobile career autonomously.
 
 ## What it covers
 
+- Official ADB/scrcpy setup, USB authorization guidance, device detection and connection recovery.
+- Reusing an available controller or building a minimal local capture/input adapter with stop controls and real-device verification.
 - Full squad assessment before choosing a system.
 - Custom tactics built through **Create Tactic → Clean Slate**.
 - Transfers, sales, loans, contracts and wage/transfer budget adjustments.
@@ -11,7 +13,7 @@ A reusable AI skill for managing a Football Manager Mobile career through author
 - Training, development, morale and preparation using features available in the installed game.
 - Detailed squad, tactic, recruitment and match reports, with career notes for resuming work.
 
-The skill requires the AI to verify that game changes actually happened and to respect pause requests. It contains instructions, not a phone controller, live video system or guaranteed unattended season runner. Bring your own authorized device-control tools.
+The skill tells the AI to establish missing device controls, verify that game changes actually happened and respect pause requests. It is an instruction package: the AI needs local execution/device access to perform setup. You must physically connect/unlock the phone, enable debugging and approve Android's authorization prompt when needed. A skill cannot bypass these steps or give an AI continuous video perception.
 
 ## Use with Codex
 
@@ -22,20 +24,22 @@ skills/ai-ball-manager/
   SKILL.md
   agents/openai.yaml
   references/reporting.md
+  references/phone-setup.md
 ```
 
-Then invoke:
+Select the skill and say **start**, or invoke it explicitly:
 
-> Use $ai-ball-manager to manage my Football Manager Mobile career autonomously. Make your own decisions, explain significant actions briefly, and keep detailed reports.
+> Use $ai-ball-manager. Start.
 
-Choose the intended save and make device controls available. The skill does not assume a particular club, squad or formation.
+The AI inspects the laptop, installs missing official prerequisites, connects the phone, establishes and verifies control, then continues into club assessment, Clean Slate tactics, transfers and matches. It reuses an existing career when clear and only asks for information or physical steps it cannot obtain or perform itself. The skill does not assume a particular club, squad or formation. A bare start in an unrelated chat does not automatically load this skill.
 
 ## Use with another AI
 
-Supply [SKILL.md](SKILL.md) and [references/reporting.md](references/reporting.md), then tell the AI which career to manage and what tools it can use. Instruction-file support depends on the AI application.
+Supply [SKILL.md](SKILL.md), [references/phone-setup.md](references/phone-setup.md) and [references/reporting.md](references/reporting.md), then say start. The AI still needs tools that can execute locally and access the phone. Instruction-file support depends on the AI application.
 
 ## Files
 
 - [SKILL.md](SKILL.md): management instructions and execution workflow.
+- [references/phone-setup.md](references/phone-setup.md): laptop-to-phone setup, control adapter requirements, verification and recovery.
 - [references/reporting.md](references/reporting.md): career state, decisions and report requirements.
 - [agents/openai.yaml](agents/openai.yaml): Codex skill display metadata and starter prompt.
